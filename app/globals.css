@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --font-display: "Bebas Neue";
+  --font-body: "Inter";
+  --font-mono: "IBM Plex Mono";
+  --font-jp: "Noto Sans JP";
+}
+
+body {
+  background-color: #12121a;
+  color: #edebe3;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(232, 52, 42, 0.08), transparent),
+    radial-gradient(ellipse 60% 40% at 90% 110%, rgba(79, 182, 166, 0.05), transparent);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+.neon-title {
+  font-family: var(--font-display), sans-serif;
+  color: #e8342a;
+  letter-spacing: 0.06em;
+  text-shadow:
+    0 0 4px rgba(232, 52, 42, 0.8),
+    0 0 18px rgba(232, 52, 42, 0.45),
+    0 0 42px rgba(232, 52, 42, 0.2);
+  -webkit-text-stroke: 1px rgba(120, 10, 5, 0.9);
+}
+
+.neon-sub {
+  font-family: var(--font-jp), sans-serif;
+  color: #4fb6a6;
+  text-shadow: 0 0 8px rgba(79, 182, 166, 0.5);
+}
+
+.card {
+  @apply rounded-xl border border-edge bg-panel/80 backdrop-blur-sm;
+}
+
+.input {
+  @apply w-full rounded-lg border border-edge bg-ink px-3 py-2.5 font-body text-cream placeholder-muted outline-none transition-colors focus:border-neon-red;
+}
+
+.label {
+  @apply mb-1 block font-body text-xs uppercase tracking-wider text-muted;
+}
+
+.btn-primary {
+  @apply rounded-lg bg-neon-red px-4 py-2.5 font-display text-lg tracking-wider text-cream transition-all hover:shadow-neon-red disabled:opacity-50;
+}
+
+.btn-secondary {
+  @apply rounded-lg border border-edge px-4 py-2.5 font-body text-sm text-cream transition-colors hover:border-neon-teal hover:text-neon-teal disabled:opacity-50;
+}
+
+.stat-num {
+  @apply font-mono text-2xl font-semibold;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #12121a;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2a3a;
+  border-radius: 4px;
+}

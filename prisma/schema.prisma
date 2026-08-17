@@ -1,0 +1,71 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int          @id @default(autoincrement())
+  nome         String
+  usuario      String       @unique
+  senhaHash    String
+  papel        String       @default("ASSESSOR") // ASSESSOR | MASTER
+  nivel        String? // JUNIOR | PLENO | SENIOR (null para master)
+  metaLigacoes Int          @default(0)
+  metaReunioes Int          @default(0)
+  metaCaptacaoBruta   Float @default(0)
+  metaCaptacaoLiquida Float @default(0)
+  avatar       String? // data URL (imagem de perfil)
+  criadoEm     DateTime     @default(now())
+  entries      DailyEntry[]
+  captacoes    Captacao[]
+}
+
+model DailyEntry {
+  id                 Int      @id @default(autoincrement())
+  userId             Int
+  data               String // YYYY-MM-DD
+  ligacoes           Int      @default(0)
+  reunioesMarcadas   Int      @default(0)
+  reunioesRealizadas Int      @default(0)
+  bolo               Int      @default(0)
+  inicioTrabalho     String? // HH:MM (legado, não usado na UI)
+  ativacao           Int      @default(0)
+  desistiu           Int      @default(0)
+  atualizadoEm       DateTime @updatedAt
+  user               User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, data])
+}
+
+model Captacao {
+  id              Int      @id @default(autoincrement())
+  userId          Int
+  mesReferencia   String // YYYY-MM
+  captacaoBruta   Float    @default(0)
+  captacaoLiquida Float    @default(0)
+  origem          String   @default("google_sheets")
+  sincronizadoEm  DateTime @default(now())
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, mesReferencia])
+}
+
+model NivelConfig {
+  nivel                     String @id // JUNIOR | PLENO | SENIOR
+  metaLigacoesPadrao        Int
+  metaReunioesPadrao        Int
+  metaCaptacaoBrutaPadrao   Float  @default(0)
+  metaCaptacaoLiquidaPadrao Float  @default(0)
+}
+
+model SyncLog {
+  id           Int      @id @default(autoincrement())
+  executadoEm  DateTime @default(now())
+  sucesso      Boolean
+  mensagem     String
+  naoEncontrados String @default("") // nomes da planilha sem assessor correspondente, separados por ;
+}

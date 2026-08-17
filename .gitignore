@@ -1,0 +1,9 @@
+node_modules/
+.next/
+.env
+*.db
+*.db-journal
+credentials/*.json
+.DS_Store
+prisma/backup-data.json
+tsconfig.tsbuildinfo
